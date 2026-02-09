@@ -1,27 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --background: #0a0612;
+  --foreground: #fff1f2;
+  --primary: #f472b6;
+  --primary-glow: rgba(244, 114, 182, 0.35);
+  --secondary: #c084fc;
+  --accent: #fda4af;
+  --card-bg: rgba(25, 15, 35, 0.7);
+  --card-border: rgba(244, 114, 182, 0.12);
+  --glass-bg: rgba(15, 8, 25, 0.85);
+  --transition: all 0.25s ease;
 }
 
 * {
@@ -30,13 +19,194 @@ body {
   margin: 0;
 }
 
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: 'Inter', sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(244, 114, 182, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 90%, rgba(192, 132, 252, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
 a {
   color: inherit;
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.4);
+}
+
+.glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 0.75rem;
+  transition: var(--transition);
+}
+
+.glass-card:hover {
+  border-color: rgba(244, 114, 182, 0.25);
+  transform: translateY(-2px);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.shimmer-text {
+  animation: shimmer 2s infinite;
+}
+
+.progress-container {
+  width: 100%;
+  height: 6px;
+  background: rgba(244, 114, 182, 0.1);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transition: width 0.5s ease;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 114, 182, 0.15);
+  border-radius: 4px;
+}
+
+/* Mobile First Responsive */
+@media (max-width: 900px) {
+  .main-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(3, 1fr) !important;
+    padding: 1rem !important;
+    gap: 0.5rem !important;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 14px;
+  }
+
+  .glass-panel,
+  .glass-card {
+    border-radius: 0.75rem;
+    padding: 0.75rem !important;
+  }
+
+  h1 {
+    font-size: 1.4rem !important;
+  }
+
+  h2 {
+    font-size: 0.85rem !important;
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 0.25rem !important;
+  }
+
+  .hero-stats p {
+    font-size: 0.5rem !important;
+  }
+
+  .hero-stats>div>div:first-of-type {
+    font-size: 1.25rem !important;
+  }
+
+  .schedule-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .milestones-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .goal-buttons {
+    flex-direction: column !important;
+  }
+
+  .goal-buttons>div {
+    min-width: 100% !important;
+  }
+
+  .reward-buttons {
+    flex-direction: column !important;
+  }
+
+  .reward-buttons button {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 400px) {
+  body {
+    font-size: 13px;
+  }
+
+  h1 {
+    font-size: 1.2rem !important;
+  }
+
+  .glass-panel,
+  .glass-card {
+    border-radius: 0.5rem;
   }
 }
